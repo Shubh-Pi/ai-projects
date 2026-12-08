@@ -1,6 +1,6 @@
-# AI Internship Projects
+# AI Projects
 
-Small projects I built during my AI internship, from a NumPy digit classifier to local AI tools in the browser. The work is split into two weeks; each project has its own folder and can be run on its own.
+Small projects I built, from a NumPy digit classifier to local AI tools in the browser. The work is split into two weeks; each project has its own folder and can be run on its own.
 
 ## Week 1 · Python and machine learning
 
@@ -48,29 +48,29 @@ Generate or revise blog posts and social captions. Choose the tone, length, audi
 
 ## Run Week 2
 
-These apps use a shared Python environment and the dependencies in `AI-intern week 2/requirements.txt`. In PowerShell, run this once from the repository root:
+These apps use a shared Python environment and the dependencies in `week 2/requirements.txt`. In PowerShell, run this once from the repository root:
 
 ~~~powershell
-py -m venv "AI-intern week 2/.venv"
-& "AI-intern week 2/.venv/Scripts/Activate.ps1"
-python -m pip install -r "AI-intern week 2/requirements.txt"
+py -m venv "week 2/.venv"
+& "week 2/.venv/Scripts/Activate.ps1"
+python -m pip install -r "week 2/requirements.txt"
 ~~~
 
 Then run the app you want from its folder:
 
 ~~~powershell
-cd "AI-intern week 2/Resume_Screening_AI"
+cd "week 2/Resume_Screening_AI"
 python app.py
 ~~~
 
 ~~~powershell
-cd "AI-intern week 2/AI_chatbot"
+cd "week 2/AI_chatbot"
 ollama pull qwen3:4b-instruct
 python app.py
 ~~~
 
 ~~~powershell
-cd "AI-intern week 2/AI_content_Generator"
+cd "week 2/AI_content_Generator"
 ollama pull qwen3.5:4b
 python app.py
 ~~~
@@ -82,12 +82,12 @@ Open `http://127.0.0.1:5000` in your browser. The mentor and writing assistant n
 Create and activate a virtual environment in the Week 1 folder, then install its dependencies:
 
 ~~~powershell
-cd "AI-intern week 1"
+cd " week 1"
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ~~~
 
-The digit recognizer needs `train.csv`, `test.csv`, and `sample_submission.csv` from [Kaggle's Digit Recognizer data page](https://www.kaggle.com/competitions/digit-recognizer/data), saved under `AI-intern week 1/data/`. Run `python neural_network.py` to train, `python present_network.py` to view sample predictions, or `python predict_test.py` to write a Kaggle submission. The other projects start with `python chatbot.py` and `python tic_tac_toe.py`.
+The digit recognizer needs `train.csv`, `test.csv`, and `sample_submission.csv` from [Kaggle's Digit Recognizer data page](https://www.kaggle.com/competitions/digit-recognizer/data), saved under `week 1/data/`. Run `python neural_network.py` to train, `python present_network.py` to view sample predictions, or `python predict_test.py` to write a Kaggle submission. The other projects start with `python chatbot.py` and `python tic_tac_toe.py`.
 
 The Kaggle CSVs, generated submissions, virtual environments, and Python cache files are kept out of Git. The included `mnist_model.npz` contains the trained weights used by the digit recognizer demos.
