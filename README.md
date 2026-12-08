@@ -82,7 +82,7 @@ Open `http://127.0.0.1:5000` in your browser. The mentor and writing assistant n
 Create and activate a virtual environment in the Week 1 folder, then install its dependencies:
 
 ~~~powershell
-cd " week 1"
+cd "week 1"
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
