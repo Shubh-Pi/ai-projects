@@ -46,6 +46,24 @@ Generate or revise blog posts and social captions. Choose the tone, length, audi
 
 ![Social caption draft](screenshots/week2/writing-assistant-caption.png)
 
+### Text emotion detection
+
+A Flask app that predicts one or more of 27 emotions plus neutral using TF-IDF and One-vs-Rest Logistic Regression trained on GoEmotions. It includes a reproducible multilabel training/evaluation workflow, project report, and a five-speaker presentation.
+
+## Run the emotion detector
+
+From PowerShell:
+
+~~~powershell
+cd "week 2/Text_Emotion_Detection"
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
+~~~
+
+Open `http://127.0.0.1:5000`. The trained model is included. Run `python train_model.py` first only if you want to retrain and reproduce the evaluation. See the project's `emotion_detection_goemotions.ipynb`, `STUDY_GUIDE.md`, `REPORT.md`, `PRESENTATION.md`, and `output/Emotion_Detection_Project_Presentation_Final.pptx` for the notebook, write-up, and five-person presentation.
+
 ## Run Week 2
 
 These apps use a shared Python environment and the dependencies in `week 2/requirements.txt`. In PowerShell, run this once from the repository root:
@@ -91,3 +109,5 @@ python -m pip install -r requirements.txt
 The digit recognizer needs `train.csv`, `test.csv`, and `sample_submission.csv` from [Kaggle's Digit Recognizer data page](https://www.kaggle.com/competitions/digit-recognizer/data), saved under `week 1/data/`. Run `python neural_network.py` to train, `python present_network.py` to view sample predictions, or `python predict_test.py` to write a Kaggle submission. The other projects start with `python chatbot.py` and `python tic_tac_toe.py`.
 
 The Kaggle CSVs, generated submissions, virtual environments, and Python cache files are kept out of Git. The included `mnist_model.npz` contains the trained weights used by the digit recognizer demos.
+
+
