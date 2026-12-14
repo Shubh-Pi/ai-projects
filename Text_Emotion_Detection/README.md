@@ -26,10 +26,6 @@ The model compares a One-vs-Rest Multinomial Naive Bayes baseline with class-wei
 
 The final model's weighted-F1 is 0.527. Full results are in `artifacts/metrics.json`, per-label results in `artifacts/classification_report.txt`, and label-wise TP/FP/FN/TN counts in `artifacts/per_label_confusion.csv`.
 
-## Study guide
-
-`STUDY_GUIDE.md` explains the code file by file, the model and metric choices, likely viva questions, the live demo, and a practice order.
-
 ## Notebook
 
 The organized notebook covers data loading and schema, preparation/cleaning, EDA, feature extraction, model training, baseline comparison and evaluation:
@@ -38,18 +34,6 @@ The organized notebook covers data loading and schema, preparation/cleaning, EDA
 python -m pip install -r notebook-requirements.txt
 jupyter notebook emotion_detection_goemotions.ipynb
 ```
-
-## Team of five presenters
-
-| Presenter | Topic |
-|---|---|
-| 1 | Problem, multi-label objective, project scope and pipeline |
-| 2 | GoEmotions, data splits, multi-hot labels, cleaning and EDA |
-| 3 | TF-IDF, Naive Bayes baseline, Logistic Regression final model and Flask demo |
-| 4 | Multi-label metrics, comparison results and per-label error analysis |
-| 5 | Live demo, limitations and conclusion |
-
-Each person has two slides in the final presentation and should have similar speaking time. See `PRESENTATION.md` for the slide assignment.
 
 ## Project category
 

@@ -48,21 +48,21 @@ Generate or revise blog posts and social captions. Choose the tone, length, audi
 
 ### Text emotion detection
 
-A Flask app that predicts one or more of 27 emotions plus neutral using TF-IDF and One-vs-Rest Logistic Regression trained on GoEmotions. It includes a reproducible multilabel training/evaluation workflow, project report, and a five-speaker presentation.
+A Flask app that predicts one or more of 27 emotions plus neutral using TF-IDF and One-vs-Rest Logistic Regression trained on GoEmotions. It includes a reproducible multilabel training/evaluation workflow and an organized analysis notebook.
 
 ## Run the emotion detector
 
 From PowerShell:
 
 ~~~powershell
-cd "week 2/Text_Emotion_Detection"
+cd "Text_Emotion_Detection"
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python app.py
 ~~~
 
-Open `http://127.0.0.1:5000`. The trained model is included. Run `python train_model.py` first only if you want to retrain and reproduce the evaluation. See the project's `emotion_detection_goemotions.ipynb`, `STUDY_GUIDE.md`, `REPORT.md`, `PRESENTATION.md`, and `output/Emotion_Detection_Project_Presentation_Final.pptx` for the notebook, write-up, and five-person presentation.
+Open `http://127.0.0.1:5000`. The trained model is included. Run `python train_model.py` first only if you want to retrain and reproduce the evaluation. See the project's `emotion_detection_goemotions.ipynb` for the organized data analysis and model comparison.
 
 ## Run Week 2
 

@@ -13,3 +13,8 @@ data/
 # Generated Kaggle prediction output
 submission.csv
 Submission.csv
+# Local internship submission documents
+Text_Emotion_Detection/REPORT.md
+Text_Emotion_Detection/PRESENTATION.md
+Text_Emotion_Detection/STUDY_GUIDE.md
+Text_Emotion_Detection/output/Emotion_Detection_Project_Presentation_Final.pptx
