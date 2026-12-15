@@ -448,5 +448,32 @@
         "support": 6329.0
       }
     }
+  },
+  "transformer_comparison": {
+    "model": "DistilBERT (distilbert-base-uncased)",
+    "task": "28-label GoEmotions multilabel classification",
+    "training_environment": "Kaggle Tesla T4 GPU",
+    "epochs": 3,
+    "max_token_length": 128,
+    "train_examples": 43410,
+    "validation_examples": 5426,
+    "test_examples": 5427,
+    "threshold": 0.5,
+    "test_metrics": {
+      "micro_f1": 0.5582839949529264,
+      "macro_f1": 0.3749743991580337,
+      "weighted_f1": 0.5156714325074773,
+      "subset_accuracy": 0.43265155702966646,
+      "hamming_loss": 0.029949459053936665
+    },
+    "validation_threshold_tuning": {
+      "selection_metric": "micro_f1",
+      "selected_threshold": 0.25,
+      "validation_micro_f1": 0.60083,
+      "test_evaluation_at_selected_threshold": false,
+      "note": "The reported test metrics use threshold 0.50 for direct comparison. The 0.25 threshold was selected on validation data and has not been evaluated on the test set."
+    },
+    "training_runtime_minutes": 7.8,
+    "notebook": "transformer_comparison_goemotions_kaggle.ipynb"
   }
 }
