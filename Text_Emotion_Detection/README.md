@@ -17,23 +17,26 @@ Open `http://127.0.0.1:5000`. A trained model is included in `artifacts/`. To re
 
 ## Methods and results
 
-The model compares a One-vs-Rest Multinomial Naive Bayes baseline with class-weighted One-vs-Rest Logistic Regression. Both use the same 43,410-example training split, held-out 5,427-example test split, TF-IDF features, and 0.50 per-label threshold.
+The deployed app uses class-weighted One-vs-Rest Logistic Regression with TF-IDF features. The project compares it with a One-vs-Rest Multinomial Naive Bayes baseline and a DistilBERT transformer. All three use the same GoEmotions simplified train/test splits (43,410 train and 5,427 test examples) and a 0.50 per-label threshold for the reported test metrics.
 
 | Model | Micro-F1 | Macro-F1 | Subset accuracy | Hamming loss |
 |---|---:|---:|---:|---:|
 | Multinomial Naive Bayes baseline | 0.045 | 0.017 | 0.024 | 0.041 |
-| Logistic Regression final model | 0.503 | 0.443 | 0.248 | 0.055 |
+| TF-IDF + Logistic Regression (deployed app) | 0.503 | 0.443 | 0.248 | 0.055 |
+| DistilBERT (`distilbert-base-uncased`) | 0.558 | 0.375 | 0.433 | 0.030 |
 
-The final model's weighted-F1 is 0.527. Full results are in `artifacts/metrics.json`, per-label results in `artifacts/classification_report.txt`, and label-wise TP/FP/FN/TN counts in `artifacts/per_label_confusion.csv`.
+The TF-IDF Logistic Regression model's weighted-F1 is 0.527; DistilBERT's is 0.516. DistilBERT scores higher on micro-F1, subset accuracy, and Hamming loss, while Logistic Regression scores higher on macro-F1 and weighted-F1. The app continues to use Logistic Regression because the comparison is mixed and the current app is built around its lightweight scikit-learn artifact. DistilBERT was fine-tuned for three epochs on a Kaggle Tesla T4. Its best threshold of 0.25 was selected on validation data; the direct comparison above uses 0.50, and the tuned threshold has not been evaluated on the test set. Full classical-model results are in `artifacts/metrics.json`; the executed experiment is in `transformer_comparison_goemotions_kaggle.ipynb`.
 
 ## Notebook
 
-The organized notebook covers data loading and schema, preparation/cleaning, EDA, feature extraction, model training, baseline comparison and evaluation:
+The organized classical-model notebook covers data loading and schema, preparation/cleaning, EDA, feature extraction, training, and evaluation. The executed Kaggle notebook records the DistilBERT comparison and its outputs:
 
 ```powershell
 python -m pip install -r notebook-requirements.txt
 jupyter notebook emotion_detection_goemotions.ipynb
 ```
+
+Open `transformer_comparison_goemotions_kaggle.ipynb` in Kaggle with a GPU accelerator to review or rerun the transformer experiment.
 
 ## Project category
 
