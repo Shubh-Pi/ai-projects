@@ -21,15 +21,25 @@ The repository includes a Render Blueprint at [`../render.yaml`](../render.yaml)
 
 ## Methods and results
 
-The deployed app uses class-weighted One-vs-Rest Logistic Regression with TF-IDF features. The project compares it with a One-vs-Rest Multinomial Naive Bayes baseline and a DistilBERT transformer. All three use the same GoEmotions simplified train/test splits (43,410 train and 5,427 test examples) and a 0.50 per-label threshold for the reported test metrics.
+The live app uses class-weighted One-vs-Rest Logistic Regression with TF-IDF features. We compare it with a One-vs-Rest Multinomial Naive Bayes baseline and a DistilBERT transformer. All use the same GoEmotions simplified splits (43,410 train, 5,426 validation, 5,427 test examples). The direct comparison below uses a fixed 0.50 threshold.
 
-| Model | Micro-F1 | Macro-F1 | Subset accuracy | Hamming loss |
-|---|---:|---:|---:|---:|
-| Multinomial Naive Bayes baseline | 0.045 | 0.017 | 0.024 | 0.041 |
-| TF-IDF + Logistic Regression (deployed app) | 0.503 | 0.443 | 0.248 | 0.055 |
-| DistilBERT (`distilbert-base-uncased`) | 0.558 | 0.375 | 0.433 | 0.030 |
+| Model | Micro-F1 | Macro-F1 | Weighted-F1 | Subset accuracy | Hamming loss |
+|---|---:|---:|---:|---:|---:|
+| Multinomial Naive Bayes baseline | 0.045 | 0.017 | 0.042 | 0.024 | 0.041 |
+| TF-IDF + Logistic Regression | 0.503 | 0.443 | 0.527 | 0.248 | 0.055 |
+| DistilBERT | 0.558 | 0.375 | 0.516 | 0.433 | 0.030 |
 
-The TF-IDF Logistic Regression model's weighted-F1 is 0.527; DistilBERT's is 0.516. DistilBERT scores higher on micro-F1, subset accuracy, and Hamming loss, while Logistic Regression scores higher on macro-F1 and weighted-F1. The app continues to use Logistic Regression because the comparison is mixed and the current app is built around its lightweight scikit-learn artifact. DistilBERT was fine-tuned for three epochs on a Kaggle Tesla T4. Its best threshold of 0.25 was selected on validation data; the direct comparison above uses 0.50, and the tuned threshold has not been evaluated on the test set. Full classical-model results are in `artifacts/metrics.json`; the executed experiment is in `transformer_comparison_goemotions_kaggle.ipynb`.
+A further score-fusion experiment selected blend weights and thresholds using validation micro-F1, then evaluated the selected configurations on the held-out test split:
+
+| Validation-selected model | DistilBERT weight | Threshold | Micro-F1 | Macro-F1 | Weighted-F1 | Subset accuracy | Hamming loss |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF + Logistic Regression | 0.00 | 0.60 | 0.511 | 0.449 | 0.520 | 0.307 | 0.044 |
+| DistilBERT | 1.00 | 0.25 | 0.600 | 0.440 | 0.583 | 0.417 | 0.036 |
+| Hybrid score blend | 0.75 | 0.35 | 0.603 | 0.446 | 0.584 | 0.441 | 0.034 |
+
+The hybrid leads on micro-F1, weighted-F1, subset accuracy, and Hamming loss among these validation-tuned settings; TF-IDF is slightly higher on macro-F1. The hybrid’s improvement over DistilBERT is modest, so this is a promising experimental candidate rather than proof that it will generalize better. The blend uses 75% DistilBERT scores and 25% TF-IDF Logistic Regression scores. The live app remains on TF-IDF Logistic Regression while deployment feasibility is reviewed. Full results are in `artifacts/metrics.json`; the experiment code is in `transformer_comparison_goemotions_kaggle.ipynb`.
+
+DistilBERT was fine-tuned for three epochs on a Kaggle Tesla T4. Its standalone fixed-threshold results use 0.50; the tuned comparison uses thresholds selected on validation data. These scores are not calibrated certainty about a person's feelings.
 
 ## Notebook
 

@@ -470,10 +470,74 @@
       "selection_metric": "micro_f1",
       "selected_threshold": 0.25,
       "validation_micro_f1": 0.60083,
-      "test_evaluation_at_selected_threshold": false,
-      "note": "The reported test metrics use threshold 0.50 for direct comparison. The 0.25 threshold was selected on validation data and has not been evaluated on the test set."
+      "test_evaluation_at_selected_threshold": true,
+      "note": "The fixed-threshold test metrics above use 0.50. The 0.25 threshold was selected on validation data and has now also been evaluated on the held-out test split as part of the validation-tuned comparison."
     },
     "training_runtime_minutes": 7.8,
-    "notebook": "transformer_comparison_goemotions_kaggle.ipynb"
+    "notebook": "transformer_comparison_goemotions_kaggle.ipynb",
+    "validation_tuned_test_metrics": {
+      "threshold": 0.25,
+      "validation_micro_f1": 0.60083,
+      "micro_f1": 0.599882,
+      "macro_f1": 0.439548,
+      "weighted_f1": 0.583115,
+      "subset_accuracy": 0.417358,
+      "hamming_loss": 0.035642
+    }
+  },
+  "hybrid_comparison": {
+    "model": "Validation-tuned score-level blend of TF-IDF Logistic Regression and DistilBERT",
+    "formula": "distilbert_weight * distilbert_scores + (1 - distilbert_weight) * tfidf_logistic_regression_scores",
+    "distilbert_weight": 0.75,
+    "tfidf_weight": 0.25,
+    "threshold": 0.35,
+    "selection_metric": "validation micro_f1",
+    "validation_micro_f1": 0.604255,
+    "train_examples": 43410,
+    "validation_examples": 5426,
+    "test_examples": 5427,
+    "test_metrics": {
+      "micro_f1": 0.603192,
+      "macro_f1": 0.446158,
+      "weighted_f1": 0.58444,
+      "subset_accuracy": 0.440759,
+      "hamming_loss": 0.033872
+    },
+    "validation_tuned_test_comparison": [
+      {
+        "model": "TF-IDF + Logistic Regression",
+        "distilbert_weight": 0.0,
+        "threshold": 0.6,
+        "validation_micro_f1": 0.517635,
+        "micro_f1": 0.511495,
+        "macro_f1": 0.449021,
+        "weighted_f1": 0.52047,
+        "subset_accuracy": 0.306615,
+        "hamming_loss": 0.043769
+      },
+      {
+        "model": "DistilBERT",
+        "distilbert_weight": 1.0,
+        "threshold": 0.25,
+        "validation_micro_f1": 0.60083,
+        "micro_f1": 0.599882,
+        "macro_f1": 0.439548,
+        "weighted_f1": 0.583115,
+        "subset_accuracy": 0.417358,
+        "hamming_loss": 0.035642
+      },
+      {
+        "model": "Hybrid",
+        "distilbert_weight": 0.75,
+        "threshold": 0.35,
+        "validation_micro_f1": 0.604255,
+        "micro_f1": 0.603192,
+        "macro_f1": 0.446158,
+        "weighted_f1": 0.58444,
+        "subset_accuracy": 0.440759,
+        "hamming_loss": 0.033872
+      }
+    ],
+    "note": "Blend weight and threshold selected on validation data; metrics reported here are from the held-out test split. Scores are blended model outputs and are not calibrated probabilities. Hybrid result is experimental; the live Flask app remains TF-IDF Logistic Regression."
   }
 }
