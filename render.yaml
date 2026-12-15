@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: text-emotion-detection
+    runtime: python
+    plan: free
+    branch: main
+    rootDir: Text_Emotion_Detection
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.15.1"

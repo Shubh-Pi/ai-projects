@@ -15,6 +15,10 @@ python app.py
 
 Open `http://127.0.0.1:5000`. A trained model is included in `artifacts/`. To retrain and regenerate results, run `python train_model.py`; GoEmotions is downloaded from Hugging Face on first use.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint at [`../render.yaml`](../render.yaml). Connect the GitHub repository to Render and create a Blueprint from that file; it sets the project subdirectory, a lightweight runtime dependency list, and the Gunicorn start command. The deployment pins Python 3.15.1 and scikit-learn 1.9.1 to match the environment used to create the saved model artifact. If creating a Web Service manually, use root directory `Text_Emotion_Detection`, build command `pip install -r requirements-deploy.txt`, and start command `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2`.
+
 ## Methods and results
 
 The deployed app uses class-weighted One-vs-Rest Logistic Regression with TF-IDF features. The project compares it with a One-vs-Rest Multinomial Naive Bayes baseline and a DistilBERT transformer. All three use the same GoEmotions simplified train/test splits (43,410 train and 5,427 test examples) and a 0.50 per-label threshold for the reported test metrics.
