@@ -1,6 +1,10 @@
 # Text Emotion Detection
 
-A small NLP project that predicts **one or more of 27 emotion categories plus neutral** in a short English comment. It uses the GoEmotions simplified dataset, TF-IDF features, and independent per-label classifiers. A Flask app demonstrates predictions.
+A multilabel text emotion project using the GoEmotions simplified dataset. The deployed Flask app predicts **one or more of 27 emotion categories plus neutral** with TF-IDF and independent Logistic Regression classifiers. DistilBERT and a hybrid were also evaluated as experiments; neither is deployed.
+
+## Live demo
+
+The current Render deployment uses the saved TF-IDF + Logistic Regression model: [open the app](https://text-emotion-detection-wrb9.onrender.com/). DistilBERT and the hybrid results below are experimental and are not deployed.
 
 ## Run the app
 
@@ -37,9 +41,20 @@ A further score-fusion experiment selected blend weights and thresholds using va
 | DistilBERT | 1.00 | 0.25 | 0.600 | 0.440 | 0.583 | 0.417 | 0.036 |
 | Hybrid score blend | 0.75 | 0.35 | 0.603 | 0.446 | 0.584 | 0.441 | 0.034 |
 
-The hybrid leads on micro-F1, weighted-F1, subset accuracy, and Hamming loss among these validation-tuned settings; TF-IDF is slightly higher on macro-F1. The hybrid’s improvement over DistilBERT is modest, so this is a promising experimental candidate rather than proof that it will generalize better. The blend uses 75% DistilBERT scores and 25% TF-IDF Logistic Regression scores. The live app remains on TF-IDF Logistic Regression while deployment feasibility is reviewed. Full results are in `artifacts/metrics.json`; the experiment code is in `transformer_comparison_goemotions_kaggle.ipynb`.
+The blend uses 75% DistilBERT scores and 25% TF-IDF Logistic Regression scores. Its weight and global threshold were selected on validation micro-F1; results below are from the held-out test split. The hybrid leads this comparison on micro-F1, weighted-F1, subset accuracy, and Hamming loss; TF-IDF is slightly higher on macro-F1. The hybrid's gain over DistilBERT is modest. These are experimental results, not proof of broader generalization.
 
-DistilBERT was fine-tuned for three epochs on a Kaggle Tesla T4. Its standalone fixed-threshold results use 0.50; the tuned comparison uses thresholds selected on validation data. These scores are not calibrated certainty about a person's feelings.
+A second experiment tuned one threshold per emotion on validation F1. Labels with fewer than 20 positive validation examples used the global 0.35 fallback. Held-out test results:
+
+| Hybrid threshold strategy | Micro-F1 | Macro-F1 | Weighted-F1 | Subset accuracy | Hamming loss |
+|---|---:|---:|---:|---:|---:|
+| Global threshold 0.35 | 0.603192 | 0.446158 | 0.584440 | 0.440759 | 0.033872 |
+| Per-emotion thresholds | 0.591772 | 0.470119 | 0.594208 | 0.390639 | 0.038333 |
+
+Per-emotion thresholds improved macro-F1 and weighted-F1, while the global threshold performed better on micro-F1, exact-set accuracy, and Hamming loss. The eight-sentence demo comparison is qualitative only. In validation, Joy F1 changed from 0.582 at global 0.35 to 0.592 at per-label 0.30; this recovered 10 more true positives but added 18 false positives (precision 0.577 to 0.547; recall 0.587 to 0.645). Grief, pride, and relief had only 13, 15, and 18 validation positives, used the 0.35 fallback, and still had zero test F1. Thresholding did not resolve these rare-label errors.
+
+The live app remains on TF-IDF Logistic Regression. DistilBERT and the hybrid were evaluated but not deployed: transformer inference needs additional integration, and the Render free plan has 512 MB RAM while DistilBERT weights alone are about 268 MB before runtime overhead. Memory and latency have not been measured on Render. Full metrics are in `artifacts/metrics.json`; experiment code and validation review cells are in `transformer_comparison_goemotions_kaggle.ipynb`.
+
+DistilBERT was fine-tuned for three epochs on a Kaggle Tesla T4. Its standalone fixed-threshold results use 0.50; the tuned comparison uses thresholds selected on validation data. These scores are not calibrated certainty about a person's feelings. The live model still uses TF-IDF; no DistilBERT or hybrid model has been deployed.
 
 ## Notebook
 
@@ -58,7 +73,7 @@ The attached WeIntern details document places Emotion Detection from Text under 
 
 ## Limitations and responsible use
 
-GoEmotions contains Reddit comments with human-annotated emotion labels; annotations are subjective. The model may miss context, sarcasm, slang, cultural differences, and multilingual text. Its scores are not calibrated certainty about a person's feelings. Do not use outputs for high-impact decisions.
+GoEmotions contains English Reddit comments with subjective annotations. Results come from one fixed split and one transformer training run; there are no confidence intervals or cross-domain evaluation. Per-label thresholds can overfit validation data, especially for rare emotions, and the blended scores are not calibrated probabilities. Grief, pride, and relief remained at zero F1 in the per-emotion test report. The app can miss context, sarcasm, slang, cultural differences, and multilingual text. Do not use outputs for high-impact decisions. The hybrid has not been checked for deployment memory or latency.
 
 ## References
 

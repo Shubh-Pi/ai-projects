@@ -538,6 +538,90 @@
         "hamming_loss": 0.033872
       }
     ],
-    "note": "Blend weight and threshold selected on validation data; metrics reported here are from the held-out test split. Scores are blended model outputs and are not calibrated probabilities. Hybrid result is experimental; the live Flask app remains TF-IDF Logistic Regression."
+    "note": "Blend weight and threshold selected on validation data; metrics reported here are from the held-out test split. Scores are blended model outputs and are not calibrated probabilities. Hybrid result is experimental; the live Flask app remains TF-IDF Logistic Regression.",
+    "per_emotion_threshold_experiment": {
+      "threshold_selection": {
+        "metric": "per-label validation F1",
+        "candidate_thresholds": "0.05 through 0.95 in 0.05 increments",
+        "tie_break": "threshold nearest to global threshold",
+        "minimum_validation_positive_support": 20,
+        "fallback_threshold": 0.35,
+        "validation_positive_support_fallback_labels": {
+          "grief": 13,
+          "pride": 15,
+          "relief": 18
+        }
+      },
+      "test_metrics": {
+        "micro_f1": 0.591772,
+        "macro_f1": 0.470119,
+        "weighted_f1": 0.594208,
+        "subset_accuracy": 0.390639,
+        "hamming_loss": 0.038333
+      },
+      "comparison_to_global_035_test_metrics": {
+        "micro_f1": 0.603192,
+        "macro_f1": 0.446158,
+        "weighted_f1": 0.58444,
+        "subset_accuracy": 0.440759,
+        "hamming_loss": 0.033872
+      },
+      "validation_joy_comparison": {
+        "positive_support": 172,
+        "global_threshold_0_35": {
+          "true_positives": 101,
+          "false_positives": 74,
+          "false_negatives": 71,
+          "precision": 0.577143,
+          "recall": 0.587209,
+          "f1": 0.582133
+        },
+        "per_emotion_threshold_0_30": {
+          "true_positives": 111,
+          "false_positives": 92,
+          "false_negatives": 61,
+          "precision": 0.546798,
+          "recall": 0.645349,
+          "f1": 0.592
+        },
+        "interpretation": "On validation, the Joy threshold of 0.30 recovers 10 more true positives and adds 18 false positives versus 0.35. Because the threshold was selected on validation F1, this comparison is a tuning result and may be optimistic."
+      },
+      "test_rare_label_outcome": {
+        "grief_f1": 0.0,
+        "pride_f1": 0.0,
+        "relief_f1": 0.0,
+        "note": "These labels used the 0.35 global fallback because each had fewer than 20 positive validation examples."
+      },
+      "selected_thresholds": {
+        "admiration": 0.45,
+        "amusement": 0.35,
+        "anger": 0.3,
+        "annoyance": 0.25,
+        "approval": 0.3,
+        "caring": 0.25,
+        "confusion": 0.25,
+        "curiosity": 0.35,
+        "desire": 0.5,
+        "disappointment": 0.25,
+        "disapproval": 0.25,
+        "disgust": 0.3,
+        "embarrassment": 0.15,
+        "excitement": 0.35,
+        "fear": 0.25,
+        "gratitude": 0.6,
+        "grief": 0.35,
+        "joy": 0.3,
+        "love": 0.45,
+        "nervousness": 0.15,
+        "optimism": 0.35,
+        "pride": 0.35,
+        "realization": 0.2,
+        "relief": 0.35,
+        "remorse": 0.3,
+        "sadness": 0.4,
+        "surprise": 0.35,
+        "neutral": 0.3
+      }
+    }
   }
 }
